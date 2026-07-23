@@ -111,7 +111,7 @@ function buildMermaidPrompt(selectedCategories: SelectedCategory[]): string {
     "Requirements:",
     "- Output only valid Mermaid code inside a ```mermaid code block.",
     "- Use mermaid version 11 syntax.",
-    "- Icons must not have a background and border.",
+    "- Use architecture diagram style with flowchart LR.",
     "- Connect technologies in a logical request and data flow.",
     "- Use each provided image URL exactly and keep technology names readable.",
     "- Add a short edge label only when it clarifies the responsibility or connection.",
