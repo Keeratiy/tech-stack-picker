@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/typescript-6.0-3178c6?logo=typescript&logoColor=white" alt="TypeScript 6">
   <img src="https://img.shields.io/badge/vite-8-646cff?logo=vite&logoColor=white" alt="Vite 8">
   <img src="https://img.shields.io/badge/tailwind-4-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
-  <img src="https://img.shields.io/badge/vitest-4-6e9f18?logo=vitest&logoColor=white" alt="Vitest 4">
+  <img src="https://img.shields.io/badge/vitest-5-6e9f18?logo=vitest&logoColor=white" alt="Vitest 5">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
 </p>
 
@@ -36,7 +36,7 @@ bun install
 bunx --bun vite
 
 # Run tests
-bunx --bun vitest run --environment jsdom
+bun run test
 
 # Type-check and build for production
 tsc -b && vite build
@@ -54,7 +54,7 @@ eslint .
 | **Build** | [Vite 8](https://vite.dev/) + SWC | Fast dev server & bundler |
 | **Styling** | [Tailwind CSS 4](https://tailwindcss.com/) | Utility-first CSS |
 | **Icons** | [lucide-react](https://lucide.dev/) + [Simple Icons](https://simpleicons.org/) | UI & brand icons |
-| **Testing** | [Vitest 4](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | Unit & integration tests |
+| **Testing** | [Vitest 5](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | Unit & integration tests |
 | **Linting** | [ESLint 10](https://eslint.org/) + [typescript-eslint](https://typescript-eslint.io/) | Code quality |
 | **Compiler** | [React Compiler](https://react.dev/learn/react-compiler) | Automatic memoization via Babel plugin |
 
@@ -107,10 +107,10 @@ App.tsx
 
 ```bash
 # Run all tests
-bunx --bun vitest run --environment jsdom
+bun run test
 
 # Watch mode
-bunx --bun vitest --environment jsdom
+bunx vitest --environment jsdom
 ```
 
 - **Unit tests** (`*.test.ts`) — Pure logic in `lib/stack.ts` and catalog integrity

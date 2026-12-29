@@ -4,13 +4,13 @@
 
 A React SPA for composing technology stacks by selecting technologies across about 50 categories in eight layers. Selections persist in `localStorage`. Users can view a summary report and copy an architecture prompt to clipboard.
 
-**Stack:** React 19 + TypeScript 6.0 + Vite 8 + SWC + Tailwind CSS 4 + Vitest 4
+**Stack:** React 19 + TypeScript 6.0 + Vite 8 + SWC + Tailwind CSS 4 + Vitest 5
 
 ## Quick Start
 
 ```bash
 bunx --bun vite          # Dev server
-bunx --bun vitest run --environment jsdom  # Run tests
+bun run test  # Run tests
 tsc -b && vite build     # Type-check + build
 eslint .                 # Lint
 ```
@@ -52,4 +52,6 @@ App.tsx
 ## Important Notes
 
 - Build uses `bunx --bun` to run Vite with Bun runtime.
+- Run tests with `bun run test` (Node), not `bunx --bun vitest`: Vitest workers and jsdom 31 fail under the Bun runtime.
+- TypeScript stays on 6.0 until `typescript-eslint` supports 7 as its `typescript` peer.
 - React Compiler is enabled via `babel-plugin-react-compiler`.
