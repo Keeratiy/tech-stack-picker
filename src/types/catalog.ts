@@ -1,4 +1,12 @@
-export type Domain = "backend" | "frontend";
+export type LayerId =
+  | "interface"
+  | "client"
+  | "server"
+  | "data"
+  | "ai"
+  | "services"
+  | "infrastructure"
+  | "workflow";
 export type SelectionMode = "single" | "multi";
 
 export interface Technology {
@@ -6,13 +14,14 @@ export interface Technology {
   name: string;
   description: string;
   strengths: string[];
-  icon: string;
+  /** simpleicons.org slug. Omit it when the brand has no icon there. */
+  icon?: string;
   website: string;
 }
 
 export interface TechnologyCategory {
   id: string;
-  domain: Domain;
+  layer: LayerId;
   name: string;
   description: string;
   mode: SelectionMode;
