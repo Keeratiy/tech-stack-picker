@@ -9,7 +9,7 @@ import type { Catalog, TechnologyCategory } from "../types/catalog";
 
 const singleCategory: TechnologyCategory = {
   id: "runtime",
-  domain: "backend",
+  layer: "server",
   name: "Runtime",
   description: "Server execution",
   mode: "single",

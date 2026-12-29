@@ -12,16 +12,16 @@
 
 # 🧩 Tech Stack Picker
 
-> Compose your ideal technology stack by browsing ~30 categories of backend and frontend technologies. Select, review, and generate a shareable architecture prompt — all in one place.
+> Compose your ideal technology stack by browsing about 50 categories across eight layers, from interface to workflow. Select, review, and generate a shareable architecture prompt — all in one place.
 
 ## ✨ Features
 
-- **🗂️ Browse by Domain** — Explore 20+ backend and 10+ frontend technology categories
+- **🗂️ Browse by Layer** — Eight layers drawn as a stack that fills in as you pick
 - **🎯 Flexible Selection** — Single-select (radio) and multi-select (checkbox) modes per category
-- **🔍 Live Search** — Filter technologies by name, description, or strengths in real time
+- **🔍 Live Search** — Search every layer at once by name, description, or strengths
 - **💾 Persistent State** — Selections automatically saved to `localStorage` across sessions
 - **📋 Summary & Export** — View your complete stack and copy an architecture prompt to clipboard
-- **📱 Responsive Design** — Mobile-first layout with dedicated tab navigation on small screens
+- **📱 Responsive Design** — The stack becomes a scrolling layer strip on small screens
 - **♿ Accessible** — Keyboard navigation, ARIA attributes, focus management, and reduced-motion support
 
 ## 🚀 Quick Start
@@ -66,37 +66,40 @@ src/
 ├── App.tsx                      # Root component — manages pageView state ("picker" | "summary")
 ├── index.css                    # Tailwind CSS 4 theme (@theme custom palette) + base styles
 │
-├── types/catalog.ts             # TypeScript type definitions (Domain, SelectionMode, Catalog, etc.)
-├── data/technologies.json       # Technology catalog — ~30 categories with single/multi modes
+├── types/catalog.ts             # TypeScript types (LayerId, SelectionMode, Catalog, etc.)
+├── data/layers.ts               # The eight layers: order, names, colors
+├── data/technologies.json       # Technology catalog, each category assigned to a layer
 │
-├── lib/stack.ts                 # Pure business logic — toggleSelection, filterCatalog, sanitizeSelections
-├── hooks/useStackPicker.ts      # State management — useState + localStorage sync (key: "tech-stack-picker:v1")
+├── lib/stack.ts                 # Selection and search logic
+├── lib/prompts.ts               # Image and Mermaid prompt builders
+├── hooks/useStackPicker.ts      # State + localStorage sync (key: "tech-stack-picker:v1")
 │
 └── components/
-    ├── AppHeader.tsx            # App title + navigation toggle
-    ├── DomainCatalog.tsx        # Renders a domain section (backend / frontend) with its categories
-    ├── CategoryPanel.tsx        # Category group with search input + technology cards
-    ├── TechnologyCard.tsx       # Individual technology — radio or checkbox, icon with fallback
-    ├── SelectedStack.tsx        # Sidebar showing current selections
-    ├── StackSummary.tsx         # Full summary view with copy-to-clipboard prompt
-    └── MobileViewTabs.tsx       # Tab switcher for mobile (hidden on lg+)
+    ├── LayerStack.tsx           # The stack: navigation and live selection
+    ├── Slab.tsx                 # One isometric slab, thicker with more picks
+    ├── SearchField.tsx          # Search across every layer
+    ├── LayerSection.tsx         # A layer's heading and categories
+    ├── CategoryRow.tsx          # Category details + technology buttons
+    ├── TechnologyIcon.tsx       # Brand icon with first-letter fallback
+    ├── StackSummary.tsx         # Review page
+    └── CopyButton.tsx           # Copy with success and failure states
 ```
 
 ### Component Tree
 
 ```
 App.tsx
-├── StackSummary              (pageView === "summary")
-└── AppHeader + DomainCatalog × 2 + SelectedStack   (pageView === "picker")
-    ├── DomainCatalog → CategoryPanel → TechnologyCard
-    └── MobileViewTabs        (hidden on lg+)
+├── StackSummary                 (pageView === "summary")
+└── LayerStack + SearchField + LayerSection   (pageView === "picker")
+    ├── LayerStack → Slab
+    └── LayerSection → CategoryRow → TechnologyIcon
 ```
 
 ### Data Flow
 
 1. `useStackPicker` hook initializes state from `localStorage` (key: `tech-stack-picker:v1`)
 2. User interactions call pure functions from `lib/stack.ts` (e.g., `toggleSelection`)
-3. Updated `SelectionState` flows down via props to `DomainCatalog` → `CategoryPanel` → `TechnologyCard`
+3. Updated `SelectionState` flows down via props to `LayerSection` → `CategoryRow`
 4. `useEffect` syncs every state change back to `localStorage`
 5. `StackSummary` reads the same state to render the final report
 
@@ -110,7 +113,7 @@ bunx --bun vitest run --environment jsdom
 bunx --bun vitest --environment jsdom
 ```
 
-- **Unit tests** (`*.test.ts`) — Pure logic in `lib/stack.ts`
+- **Unit tests** (`*.test.ts`) — Pure logic in `lib/stack.ts` and catalog integrity
 - **Integration tests** (`*.test.tsx`) — Component rendering and user interactions via Testing Library
 
 ## 🎨 Design System
@@ -119,14 +122,14 @@ The app uses a custom Tailwind CSS 4 theme defined in `src/index.css`:
 
 | Token | Value | Usage |
 |---|---|---|
-| `paper` | `#fbf9f6` | Page background |
-| `ink` | `#191919` | Text color |
-| `rule` | `#eae5dc` | Borders, dividers |
-| `muted` | `#6f6a62` | Secondary text |
-| `coral` | `#c65d3b` | Accent / primary actions |
-| `coral-soft` | `#f4e4dc` | Selection highlight |
+| `ground` | `#e4eae8` | Page background |
+| `surface` | `#ffffff` | Buttons, inputs |
+| `ink` | `#12211d` | Text, primary actions |
+| `muted` | `#4b5b56` | Secondary text |
+| `line` | `#c3ceca` | Dividers |
+| `layer-*` | eight hues | One per layer; always means that layer |
 
-Typography uses **IBM Plex Sans** (UI) and **Newsreader** (editorial) from Google Fonts.
+Typography is **Archivo** from Google Fonts. Headings use the wide end of its width axis (`type-wide`).
 
 ## 📄 License
 
